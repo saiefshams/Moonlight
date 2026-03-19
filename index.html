@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moonlight Weather</title>
+    <meta
+      name="description"
+      content="Wind-focused weather and moon insights with lunar month indicator."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Moonlight Weather</p>
+          <h1>Wind-first forecasts and lunar guidance.</h1>
+          <p class="hero-subtitle">
+            Accurate 7-day weather with detailed outfit recommendations and moon
+            visibility insights for Hijri month tracking.
+          </p>
+        </div>
+        <div class="location-actions">
+          <button id="detect-location-btn" class="btn btn-primary">
+            Use my location
+          </button>
+          <select id="hijri-region-select" aria-label="Hijri authority region">
+            <option value="global">Hijri mode: Global astronomical</option>
+            <option value="saudi">Saudi Arabia (Umm al-Qura style)</option>
+            <option value="uae">UAE (official calendar tendency)</option>
+            <option value="qatar">Qatar (official calendar tendency)</option>
+            <option value="kuwait">Kuwait (official calendar tendency)</option>
+            <option value="bahrain">Bahrain (official calendar tendency)</option>
+            <option value="oman">Oman (official calendar tendency)</option>
+            <option value="egypt">Egypt (official calendar tendency)</option>
+            <option value="jordan">Jordan (official calendar tendency)</option>
+            <option value="morocco">Morocco (local sighting tendency)</option>
+            <option value="turkiye">Turkiye (official calendar tendency)</option>
+            <option value="pakistan">Pakistan (sighting committee tendency)</option>
+            <option value="india">India (regional sighting tendency)</option>
+            <option value="indonesia">Indonesia (regional sighting tendency)</option>
+            <option value="malaysia">Malaysia (regional sighting tendency)</option>
+            <option value="canada">Canada (local community tendency)</option>
+            <option value="uk">United Kingdom (local community tendency)</option>
+            <option value="usa">United States (local community tendency)</option>
+          </select>
+          <div class="search-wrap">
+            <input
+              id="location-input"
+              type="text"
+              placeholder="Search city or address"
+              aria-label="Search location"
+            />
+            <button id="search-location-btn" class="btn btn-ghost">Search</button>
+          </div>
+          <p id="status-text" class="status">Waiting for location...</p>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card weather-now">
+          <div class="card-header">
+            <h2>Current Weather</h2>
+            <span id="location-label" class="chip">--</span>
+          </div>
+          <div id="weather-now-content" class="card-content placeholder">
+            Detect your location to load weather.
+          </div>
+        </section>
+
+        <section class="card outfit-card">
+          <div class="card-header">
+            <h2>Outfit Recommendation</h2>
+          </div>
+          <div id="outfit-content" class="card-content placeholder">
+            We will suggest layers, footwear, and accessories based on wind,
+            rain, and temperature.
+          </div>
+        </section>
+
+        <section class="card forecast-card">
+          <div class="card-header">
+            <h2>7-Day Forecast</h2>
+            <span class="chip">Wind Focused</span>
+          </div>
+          <div id="forecast-content" class="forecast-grid"></div>
+        </section>
+
+        <section class="card moon-card">
+          <div class="card-header">
+            <h2>Moon Overview</h2>
+            <button
+              id="moon-phase-chip"
+              class="chip chip-button"
+              type="button"
+              aria-label="Open moon phase guide"
+            >
+              --
+            </button>
+          </div>
+          <div id="moon-content" class="card-content placeholder">
+            Moon phase and rise/set details appear here.
+          </div>
+          <div class="moon-actions">
+            <button id="open-sky-graph-btn" class="btn btn-ghost" disabled>
+              Open sky path graph
+            </button>
+          </div>
+          <div class="globe-wrap">
+            <h3>Earth + Moon Position View</h3>
+            <canvas id="globe-canvas" width="680" height="320"></canvas>
+            <p class="dialog-footnote">
+              Stationary globe centered on your selected city with moon position
+              projected above local horizon from current azimuth/altitude.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="sky-dialog" class="sky-dialog">
+      <div class="dialog-header">
+        <h3>Moon Sky Path (Today)</h3>
+        <button id="close-sky-dialog-btn" class="btn btn-ghost btn-small">
+          Close
+        </button>
+      </div>
+      <canvas id="sky-canvas" width="960" height="420"></canvas>
+      <p class="dialog-footnote">
+        Chart shows moon altitude through the day for your selected location.
+      </p>
+    </dialog>
+
+    <dialog id="phase-guide-dialog" class="sky-dialog">
+      <div class="dialog-header">
+        <h3>Moon Phases Guide</h3>
+        <button id="close-phase-guide-btn" class="btn btn-ghost btn-small">
+          Close
+        </button>
+      </div>
+      <div id="phase-guide-content" class="phase-guide-grid"></div>
+      <p class="dialog-footnote">
+        Tip: tap the phase chip anytime to revisit this guide.
+      </p>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
